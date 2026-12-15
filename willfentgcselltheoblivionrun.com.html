@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>willfentgcselltheoblivionrun.com</title>
+<meta name="claude:search" content="A joke calculator that predicts when good125478, dancika009 or smoonium sells a Decaying Winter oblivion run. Pick a perk, traits, guns, melee, status effects and items from drop-down menus and see the sell chance at every stage, from lampposts to Zealot Void.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Share+Tech+Mono&display=swap">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#d6d6d6;--panel:#ececec;--panel2:#e0e0e0;--ink:#121212;--mut:#5a5a5a;--line:#3a3a3a;--hi:#121212;--hiink:#f2f2f2;--red:#a62a1f;--bar:#2b2b2b}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141414;--panel:#1f1f1f;--panel2:#2a2a2a;--ink:#ececec;--mut:#9a9a9a;--line:#6f6f6f;--hi:#ececec;--hiink:#111;--red:#d2402f;--bar:#d9d9d9;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#141414;--panel:#1f1f1f;--panel2:#2a2a2a;--ink:#ececec;--mut:#9a9a9a;--line:#6f6f6f;--hi:#ececec;--hiink:#111;--red:#d2402f;--bar:#d9d9d9;color-scheme:dark}
+*{box-sizing:border-box;border-radius:0}
+html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
+body{margin:0;min-height:100%;background:var(--bg) repeating-linear-gradient(0deg,transparent 0 3px,rgba(128,128,128,.06) 3px 4px);color:var(--ink);font:15px/1.5 "Share Tech Mono",ui-monospace,Menlo,monospace}
+main{max-width:800px;margin:0 auto;padding:22px 16px 56px}
+.brand{font-size:.78rem;letter-spacing:.18em;color:var(--mut);text-transform:uppercase;margin:0 0 6px;border-bottom:2px solid var(--line);padding-bottom:6px}
+h1,h2,h3,.tab,.pl,.go,.verdict,.pct{font-family:"Barlow Condensed","Arial Narrow",Impact,sans-serif;text-transform:uppercase;letter-spacing:.06em}
+h1{font-size:clamp(2rem,7vw,3rem);margin:.15em 0 .2em;line-height:1;font-weight:700}
+h1 span{background:var(--hi);color:var(--hiink);padding:0 .25em}
+.sub{color:var(--mut);margin:8px 0 18px}
+.players{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.sdh{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin-top:12px}
+.pl,.tab{border:2px solid var(--line);background:var(--panel);color:var(--ink);padding:8px 14px;font-size:1.05rem;font-weight:600;cursor:pointer}
+.pl:hover,.tab:hover,.chip:hover{background:var(--panel2)}
+.pl.on,.tab[aria-expanded="true"]{background:var(--hi);color:var(--hiink);border-color:var(--hi)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tab small{opacity:.8;font-weight:500}
+.drop{display:none;margin-top:10px;padding:14px;background:var(--panel);border:2px solid var(--line)}
+.drop.open{display:block}
+.drop h2{margin:0 0 2px;font-size:1.2rem}
+.drop h3{margin:14px 0 7px;font-size:.95rem;color:var(--mut);border-bottom:1px solid var(--line);padding-bottom:3px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--panel2);color:var(--ink);padding:6px 10px;font:inherit;font-size:.82rem;cursor:pointer}
+.chip.on{background:var(--hi);color:var(--hiink);border-color:var(--hi)}
+.bulk{margin-top:12px;font-size:.82rem}
+.bulk button{background:none;border:none;color:var(--ink);font:inherit;cursor:pointer;text-decoration:underline;padding:0 12px 0 0}
+.note{margin-top:8px;min-height:2.8em;color:var(--mut);font-size:.85rem}
+.card{margin-top:20px;padding:16px;background:var(--panel);border:2px solid var(--line)}
+.verdict{font-size:1.3rem;font-weight:600;margin:0 0 6px;line-height:1.15}
+.pct{font-size:3.4rem;font-weight:700;line-height:1;color:var(--red)}
+.lbl{color:var(--mut);margin-bottom:10px;font-size:.82rem;text-transform:uppercase;letter-spacing:.08em}
+.stage{display:grid;grid-template-columns:170px 1fr 44px;gap:10px;align-items:center;margin:6px 0;font-size:.8rem;text-transform:uppercase}
+.stage.top span{color:var(--red);font-weight:700}
+.bar{height:12px;background:var(--panel2);border:1px solid var(--line)}
+.bar i{display:block;height:100%;background:var(--bar);width:0;transition:width .4s}
+.stage.top .bar i{background:var(--red)}
+.stage b{text-align:right}
+.gp{margin:14px 0 0;padding:10px 12px;background:var(--panel2);border-left:4px solid var(--hi);font-size:.82rem}
+.gp div{margin:4px 0}
+.go{margin-top:14px;background:var(--hi);color:var(--hiink);border:none;padding:11px 20px;font-size:1.1rem;font-weight:700;cursor:pointer}
+.go:hover{opacity:.85}
+.log{margin-top:14px;font-size:.8rem;background:var(--bg);border:1px solid var(--line);padding:10px;min-height:2.6em;overflow-x:auto}
+.log div{margin:2px 0}
+.foot{margin-top:20px;font-size:.74rem;color:var(--mut)}
+@media(max-width:520px){.stage{grid-template-columns:110px 1fr 40px}}
+</style>
+</head>
+<body>
+<main>
+<p class="brand">willfentgcselltheoblivionrun.com</p>
+<h1>Will <span id="who">good125478</span> sell the run?</h1>
+<div class="players" id="players"></div>
+<div class="sdh">Showdown holder (holds Zealot Void while the rest shoot). Only dancika009 can showdown. good125478 and smoonium can’t.</div>
+<div class="players" id="sd"></div>
+<p class="sub" id="role"></p>
+<div class="tabs" id="tabs"></div>
+<div class="drop" id="drop"></div>
+<div class="card">
+<p class="verdict" id="verdict"></p>
+<div class="pct" id="pct">0%</div>
+<div class="lbl" id="lbl">chance they sell the run somewhere</div>
+<div id="stages"></div>
+<div class="gp" id="gp"></div>
+<button class="go" id="go">Simulate a run</button>
+<div class="log" id="log">Pick a loadout and hit simulate.</div>
+</div>
+<p class="foot">Names and effects come from the Decaying Winter wikis. Every number in the model is my own estimate, and Zealot Void is modeled as bullet-resistant because that’s how Good keeps dying to it.</p>
+</main>
+<script>
+function P(a){return a.map(function(s){return s.split("|")})}
+var PERKS=P([
+"Survivalist|Basic|1|1|1|0|0|No ability, extra scavenge slots, no debuffs. Guns work exactly as written.",
+"Artillerist|Backline|1.35|0.9|0.85|0|0|Faster reloads, better hipfire, about 33% more ammo found. −25% defense, slower shoves. Built for spammers.",
+"Riskrunner|Backline|1.45|0.9|0.95|0|0|Huge hipfire accuracy and recoil control plus a minigun. Spam heaven, ammo bankruptcy.",
+"Blitzer|Backline|1.1|0.7|1.1|0.5|0|Faster aim speed, damage resistance, sticky bombs. Melee is worse. Immune to fracture.",
+"Crosslink|Backline|1.25|0.9|1|0.6|0|Wire traps and safer long-range gun use.",
+"Hivemind|Backline|1|0.9|0.9|1.2|0|Bee swarm does work for you. Immune to bleeding. Guns unchanged.",
+"Tickspider|Backline|1|0.9|0.95|0.8|0|Tick ability for area damage. Guns unchanged.",
+"Arbiter|Pusher|0.75|1.5|1.1|0|0.1|Knuckle Boom melee burst, strong bulk. Gun handling gets worse.",
+"Executioner|Pusher|0.7|1.5|1.05|0|0.12|Bounty-driven melee burst. Guns are a side hobby.",
+"Vagabond|Pusher|0.8|1.4|1|0|0.08|Kira blade and dogtags. Mobile melee.",
+"Berserker|Pusher|0.6|1.6|1|0|0.15|Stim-fueled melee. Poor gun accuracy, guns feel bad on purpose.",
+"Immolator|Pusher|0.7|1.3|1.05|0.3|0.06|CHAOS flames buff guns and melee. No ADS while active, reloads 15% slower. Immune to burning.",
+"Drifter|Pusher|0.85|1.2|1|0|0.05|Cloak and dread. Slower reloading.",
+"Apostle|Pusher|0.9|1.1|1|1|0|Turns health into summons. Immune to fracture.",
+"Zealot|Support|1|1|1.3|0|0|Tanky, regenerates health, holds the line.",
+"Prophet|Support|1|1|1|0.2|0|Information and scavenging. Guns unchanged.",
+"Lazarus|Support|0.85|0.95|1.2|0.3|0|Healing and revival buffs. Immune to bleeding. Aiming is clumsier while buffing.",
+"Sovereign|Support|0.9|0.9|0.95|2|0|Up to 34 thralls do the killing for him.",
+"Mindflayer|Support|0.95|0.9|0.95|0.8|0|Converts enemies to your side.",
+"Damned|Extra|1|1|1|0|0|Hard mode perk. Immune to morale. Wipes squads in pubs."
+]);
+var TRAITS=P([
+"Violent Tendencies|Light melee swings 45% faster",
+"Manic|Heavy melee swings 45% faster",
+"Methodical|15% more melee damage",
+"Honorable|Stronger fists, can parry",
+"Aggressive Behavior|Faster shoves, more fist damage",
+"Reliable|Reloads 65% faster",
+"Professional|Recoil reduced by 65%",
+"Paranoid|Semi-autos fire 50% faster, snappier aim",
+"Lone Wolf|65% more hipfire accuracy",
+"Fearless|25% less damage from guns and explosives",
+"Dependable|Take 15% less damage",
+"Tormented|+20 max health",
+"Survivor|+1 health every 10 seconds",
+"Impatient|15% faster movement",
+"Relentless|Infinite stamina under 30 health",
+"Calm|+75 max stamina"
+]);
+var GUNS=P([
+"Glock 17|Small ammo|2.5|s|Sidearm. Pew.","M1911A1|Small ammo|2.5|s|Old reliable.","CBJ-MS PDW|Small ammo|4|a|Compact PDW.","H&K UMP45|Small ammo|4.5|a|Steady, some recoil.","FN P90|Small ammo|5|a|50-round mag.","Kriss Vector|Small ammo|6|a|1200 RPM, lowest recoil in the game.",
+"AK-74|Medium ammo|6|a|600 RPM, 30-round mag. The cause of death.","Modded AKM|Medium ammo|7.5|a|Called the best gun in the game.","FN SCAR-L|Medium ammo|6.5|a|AK-74 with a sight and silencer.","MCX VIRTUS|Medium ammo|6.5|a|Fast fire rate, lower damage.","FAMAS F1|Medium ammo|6|a|Bursty rifle.","Simonov SKS|Medium ammo|5|s|Semi-auto battle rifle.","FN M249|Medium ammo|7.5|a|Light machine gun.","FN SCAR-H|Medium ammo|7|s|Marksman rifle.",
+"Remington 700|Long ammo|5|b|Bolt action.","Karabiner 98k|Long ammo|5|b|Bolt action.","Izhmash SV-98M|Long ammo|6|b|Sniper.","AI-AWSM|Long ammo|7|b|Sniper.","CheyTac M200|Long ammo|7.5|b|Intervention.","Dragunov SVD-63|Long ammo|6.5|s|DMR.","M1891 Avtomat|Long ammo|7|s|Monster Mosin, 130 head damage.","PGM FR-12.7|Long ammo|8|b|Anti-materiel.","The Redeemer|Long ammo|8|b|The golden revolver.",
+"Caldwell 940|Shells|7|b|Nearly one-shots everything.","Kel-Tec KSG|Shells|6.5|b|Silenced, 14 rounds.",
+"AS Val|Other|6.5|a|Silenced rifle.","Crafted Bow|Other|3|b|Silent. Slow."
+]);
+var MELEE=P([
+"Rake|Tier 1|2","Cleaver|Tier 1|3","Tomahawk|Tier 1|3","Baseball Bat|Tier 1|2.5","Lead Pipe|Tier 1|3","Police Baton|Tier 1|3","Construction Hammer|Tier 1|3.5","Shovel|Tier 1|3","Crowbar|Tier 1|3","Pizza Cutter|Tier 1|2.5","Scissors|Tier 1|2","Pitchfork|Tier 1|3",
+"Ice Axe|Tier 2|4","Pickaxe|Tier 2|4.5","Frying Pan|Tier 2|3.5","The Bad Business|Tier 2|4.5","Wakizashi|Tier 2|5","Combat Knife|Tier 2|4","Short Sword|Tier 2|4.5","Military Machete|Tier 2|5","Boar Spear|Tier 2|4.5","Flagpole|Tier 2|4","Military Fork|Tier 2|4","Pike|Tier 2|5",
+"Splitting Axe|Tier 3|6","Military Axe|Tier 3|6","Specialist Knife|Tier 3|5","Rapier|Tier 3|5.5","Hidden Knife|Tier 3|5","Decommissioned Musket|Tier 3|5.5","Tactical Spear|Tier 3|6","Yari|Tier 3|6","Estoc|Tier 3|5.5",
+"Fire Axe|Tier 4|7|Tier 4 bleed.","Sledgehammer|Tier 4|7.5","Lameo-Blade|Tier 4|7","Great Sword|Tier 4|8","Halberd|Tier 4|8|200% reach, Tier 4 fracture.","Golden Pan|Tier 4|6",
+"Crafted Knife|Crafted|2.5","Crafted Cudgel|Crafted|3","Crafted Hatchet|Crafted|3.5","Crafted Spear|Crafted|3.5","Firerier Axe|Crafted|6|Fastest light attacks.","The Decimator|Crafted|7|Heavy swings explode.","Maria|Crafted|7.5|Max cripple, fracture and bleed.","Executioner Sword|Crafted|7.5|Heals you.","Billhook (Artisan’s Hook)|Crafted|6.5|Stuns scavengers. Same weapon, two names.","Reaper’s Scythe|Crafted|7",
+"Orange Knife|Special|6|The one hidden in the castle walls.","Sledge Queen’s Hammer|Special|9","Tanto|Special|5","Enforcer-BT|Special|6","Duster|Special|4","Developers’ Delight|Special|6","Lumi Fumo|Special|3"
+]);
+var STATUS=P([
+"Painkiller|Buff|1|1|0.1|+25% defense, ignores fracture and cripple, no flinching.",
+"Aseptic Bandage Effect|Buff|1|1|0.04|No bleeding for a few minutes, bonus defense.",
+"Calamity Serum (Berserker stim)|Buff|0.9|1.4|0.02|More melee damage and speed, bloodlust. Fatigue after.",
+"Lazarus Buff|Buff|1|1|0.1|Immune to bleeding, cleans fracture and cripple, hard to kill.",
+"Hivemind Buff|Buff|1|1|0.05|Team buff from the swarm.",
+"CHAOS (Immolator buff)|Buff|1.15|1.2|0|Fire on every hit, guns and melee both.",
+"Deadeye|Buff|1.2|1|0|Backline gun buff: steadier aim and recoil.",
+"Koldera PRT-STRS Buff|Buff|1|1.1|0.1|+10% defense and melee, +15% speed, steadier camera for 50s.",
+"3-CBSTM Combat Stim|Buff|1|1.5|0|+50% melee damage, removes fracture. Tinnitus after.",
+"BL1 Neloprephine (orange stim)|Buff|1|1|0.02|Clears 1 morale and gives a stamina boost.",
+"Dan Janiel No. 8|Buff|1|1.1|0.03|Stim. Tinnitus when it wears off.",
+"Morale (1 stack)|Debuff|0.9|0.9|-0.02|Someone died. −10% to things.",
+"Morale (4 stacks)|Debuff|0.7|0.7|-0.08|“Where did everyone go…?”",
+"Bleeding|Debuff|1|1|-0.05|Drains health over time.",
+"Arterial Bleeding|Debuff|1|1|-0.1|Lethal without a tourniquet or aseptic bandage.",
+"Fracture|Debuff|0.85|0.7|-0.03|Worse aim, weaker melee.",
+"Cripple|Debuff|1|1|-0.05|Can’t run or ADS properly.",
+"Systemic Infection (Stage 3)|Debuff|1|1|-0.03|Resets to 0 when you enter Oblivion.",
+"Systemic Infection (Stage 4)|Debuff|0.9|0.9|-0.06|Resets to 0 when you enter Oblivion.",
+"Burning|Debuff|1|1|-0.06|Hot.","Poisoned|Debuff|1|1|-0.05|Not hot.",
+"Tinnitus|Debuff|0.95|1|0|Ringing from stims wearing off or explosions.",
+"Vomiting|Debuff|0.9|1|-0.02|Hits the aim more than the dignity.",
+"Snared|Debuff|1|1|-0.03|Stuck in place.","Exhausted|Debuff|0.9|0.9|-0.02|Out of stamina."
+]);
+var ITEMS=P([
+"Crude Bandage|Medical|0.01|Basic. Stops bleeding or heals 5, not both.",
+"Aseptic Bandage|Medical|0.03|Stops bleeding, then grants bleed immunity for minutes.",
+"Esmarch Tourniquet|Medical|0.03|Stops bleeding and arterial bleeding. On the run notes’ vital list.",
+"Advanced IFAK|Medical|0.05|Heals 40 and removes bleeding.",
+"First Aid Kit|Medical|0.05|The run notes call these Medkits. On the vital list.",
+"I4S-DS|Medical|0.04|On the run notes’ vital list.",
+"Hemostatic Zanustin|Medical|0.02|Gives Painkiller. Add the buff under Status Effects.",
+"3-CBSTM|Medical|0.01|Combat stim: removes fracture. Add the buff under Status Effects.",
+"BL1 Neloprephine|Medical|0.01|The orange stim. Clears morale.",
+"Splint|Medical|0.01|Fixes cripple.",
+"Amoxicillin|Medical|0|Slows infection. Useless after extraction.",
+"Tactical Armor|Gear|0.1|On the run notes’ vital list.",
+"Rations|Supplies|0|They vanish at extraction, so they change nothing. Where did they go?"
+]);
+var AUX=P([
+"Emergency Respirator|Support|1|1|0|0|Ignores storm damage. The default auxiliary.",
+"Koldera PRT-STRS|Support|1|1.1|0.1|0|Cuts morale 33%, +10% defense and melee, +15% speed for 50s.",
+"Koldera Black|Support|1.08|1|0.02|0|Lower recoil, better reload and accuracy. Great with guns.",
+"Dan Janiel No. 8|Support|1|1.1|0.03|0|Stim. Tinnitus when it wears off.",
+"SANC Matchsticks|Support|1|1|0.02|0.3|Fire and first aid utility.",
+"Tear Gas|Support|1|1|0.04|0.2|Stuns everything in the blast and wrecks enemy aim.",
+"Collapsible Ladder|Support|1|1|0|0|A ladder. What did you expect.",
+"HOLO Emitter|Distraction|1|1|0.03|0|Decoy that pulls enemies off him.",
+"Shrapnel Device|Damage|1|1|0|0.5|Fragmentation burst.",
+"Ballistic Dagger|Damage|1|1|0|0.3|Poison projectile, shoves deal damage.",
+"Concertina Bomb|Damage|1|1|0|0.3|Barbed wire bomb.",
+"Throwing Knives|Damage|1|1|0|0.4|Fast damage, 3 per night."
+]);
+var SQUAD=P([
+"Teammate yells “SWAP TO MELEE”|Squad|0.2|He hears it. He does not listen. Much.",
+"Someone babysits him|Squad|0.3|Keeps shoving him toward his melee. Costs a player.",
+"Pre-Zealot pep talk|Squad|0.15|Lasts about eleven seconds.",
+"Gun slot duct-taped|Squad|0.9|Forces melee. Needs an actual melee weapon.",
+]);
+var CATS=[["perk","Perk"],["traits","Traits"],["guns","Guns"],["melee","Melee"],["status","Status Effects"],["items","Items"],["aux","Auxiliary"],["squad","Squad & Habits"]];
+var DATA={perk:PERKS,traits:TRAITS,guns:GUNS,melee:MELEE,status:STATUS,items:ITEMS,aux:AUX,squad:SQUAD};
+var DESC={perk:function(r){return r[0]+" ("+r[1]+"): "+r[7]},traits:function(r){return r[0]+": "+r[1]},guns:function(r){return r[0]+" · "+r[4]},melee:function(r){return r[0]+" · "+(r[3]||r[1])},status:function(r){return r[0]+": "+r[5]},items:function(r){return r[0]+": "+r[3]},aux:function(r){return r[0]+": "+r[6]},squad:function(r){return r[0]+": "+r[3]}};
+var GRP={perk:1,traits:null,guns:1,melee:1,status:1,items:1,aux:1,squad:null};
+var PLAYERS={
+good:{n:"Good",u:"good125478",role:"Support, in the sense that he’s there.",q:"Spams his gun at bosses and never swaps to melee.",sk:1,d:0,sw:0,lab:0,sq:0,ex:1,exsay:"30 seconds to load the inventory. Good loads what he thinks is vital."},
+dancika:{n:"Dancika",u:"dancika009",role:"Strategist and group elitist.",q:"Gets the Sledge Queen kill, gathers most Oblivion resources, leads the lab raids, and works on the game.",sk:1.25,d:.1,sw:.45,lab:.3,sq:.004,ex:1,exsay:"Dancika already knows exactly what to bring."},
+smoonium:{n:"Smoonium",u:"smoonium",role:"Soldier. Decent, gets the job done.",q:"Died at the evacuation last time. Otherwise solid.",sk:1.15,d:.04,sw:.25,lab:.05,sq:0,ex:.72,exsay:"The evacuation. Smoonium has history here."}
+},cur="good",ALL={};
+function fresh(){var o={};CATS.forEach(function(c){o[c[0]]={}});o.perk["Survivalist"]=1;GUNS.forEach(function(g){o.guns[g[0]]=1});return o}
+for(var pk in PLAYERS)ALL[pk]=fresh();
+var sel=ALL[cur],holder="dancika";
+function modelAs(k){var oc=cur,os=sel;cur=k;sel=ALL[k];var m=model();cur=oc;sel=os;return m}
+function holdProb(){
+if(holder=="nobody")return .08;
+if(holder!="dancika")return .03;
+var m=modelAs("dancika");return cl(.3+.55*Math.min(1,m.meleeEff/6)+m.D*.7,.05,.95)}
+function renderSD(){
+var el=document.getElementById("sd");el.innerHTML="";
+[["dancika","dancika009"],["smoonium","smoonium"],["good","good125478"],["nobody","nobody"]].forEach(function(o){
+var b=document.createElement("button");b.className="pl"+(holder==o[0]?" on":"");b.textContent=o[1];
+b.onclick=function(){holder=o[0];renderSD();calc()};el.appendChild(b)})}
+function renderPlayers(){
+var el=document.getElementById("players");el.innerHTML="";
+for(var k in PLAYERS)(function(k){var b=document.createElement("button");b.className="pl"+(k==cur?" on":"");b.textContent=PLAYERS[k].u;
+b.onclick=function(){cur=k;sel=ALL[k];openCat=null;renderPlayers();renderTabs();renderDrop();calc();document.getElementById("log").textContent="Pick a loadout and hit simulate."};el.appendChild(b)})(k);
+var P0=PLAYERS[cur];document.getElementById("who").textContent=P0.u;
+document.getElementById("role").textContent=P0.role+" "+P0.q}
+var openCat=null,tabs=document.getElementById("tabs"),drop=document.getElementById("drop");
+function n(k){return Object.keys(sel[k]).length}
+function renderTabs(){
+tabs.innerHTML="";
+CATS.forEach(function(c){
+var b=document.createElement("button");b.className="tab";b.setAttribute("aria-expanded",openCat===c[0]);
+var cnt=c[0]=="traits"?n(c[0])+"/3":n(c[0]);
+b.innerHTML=c[1]+" <small>("+cnt+")</small>";
+b.onclick=function(){openCat=(openCat===c[0])?null:c[0];renderTabs();renderDrop()};
+tabs.appendChild(b)})}
+function renderDrop(){
+var k=openCat;
+if(!k){drop.className="drop";drop.innerHTML="";return}
+drop.className="drop open";
+var hint=k=="perk"?"Pick one. It changes how every gun feels.":k=="aux"?"Pick one. (Damned can’t use these.)":k=="traits"?"Pick up to three.":"Tap to toggle.";
+drop.innerHTML="<h2>"+CATS.filter(function(c){return c[0]==k})[0][1]+"</h2><div class='lbl' style='margin:0'>"+hint+"</div><div id='gr'></div><div class='bulk'></div><div class='note' id='note'>Tap something.</div>";
+var gr=document.getElementById("gr"),last=null,box=null,gi=GRP[k]?1:-1;
+DATA[k].forEach(function(r){
+var g=gi>0?r[gi]:"";
+if(g!==last||!box){last=g;if(g){var h=document.createElement("h3");h.textContent=g;gr.appendChild(h)}box=document.createElement("div");box.className="chips";gr.appendChild(box)}
+var b=document.createElement("button");b.className="chip"+(sel[k][r[0]]?" on":"");b.textContent=r[0];
+b.onclick=function(){
+var s=sel[k];
+if(k=="perk"||k=="aux"){var was=s[r[0]];s={};if(!was||k=="perk")s[r[0]]=1;sel[k]=s}
+else if(s[r[0]])delete s[r[0]];
+else if(k=="traits"&&n("traits")>=3){document.getElementById("note").textContent="Only 3 traits can be active at once. Untoggle one first.";return}
+else s[r[0]]=1;
+document.getElementById("note").textContent=DESC[k](r);
+renderTabs();renderDrop();document.getElementById("note").textContent=DESC[k](r);calc()};
+box.appendChild(b)});
+var bk=drop.querySelector(".bulk");
+if(k!="perk"&&k!="aux"){
+var a=document.createElement("button");a.textContent="Select all";a.onclick=function(){if(k=="traits")return;DATA[k].forEach(function(r){sel[k][r[0]]=1});renderTabs();renderDrop();calc()};
+if(k!="traits")bk.appendChild(a);
+var c=document.createElement("button");c.textContent="Clear";c.onclick=function(){sel[k]={};renderTabs();renderDrop();calc()};
+bk.appendChild(c)}}
+function cl(x,a,b){return Math.max(a,Math.min(b,x))}
+function model(){
+var pr=PERKS.filter(function(r){return sel.perk[r[0]]})[0]||PERKS[0];
+var p={n:pr[0],g:+pr[2],m:+pr[3],d:+pr[4],f:+pr[5],sw:+pr[6]};
+var T=sel.traits,I=sel.items,St=sel.status,Sq=sel.squad;
+var gl=GUNS.filter(function(r){return sel.guns[r[0]]}).map(function(r){return{n:r[0],dps:+r[2],t:r[3]}});
+var main=null;
+gl.forEach(function(g){if(g.n=="AK-74"){main=g}});
+if(!main)gl.forEach(function(g){var v=g.dps*(g.t=="a"?1.1:1);if(!main||v>main.dps*(main.t=="a"?1.1:1))main=g});
+var tg=1,tm=1,td=0;
+if(T["Reliable"])tg*=1.12;
+if(T["Professional"])tg*=main&&main.t=="a"?1.15:1.04;
+if(T["Paranoid"])tg*=main&&main.t=="a"?1:1.25;
+if(T["Lone Wolf"])tg*=1.06;
+if(T["Violent Tendencies"])tm*=1.12;if(T["Manic"])tm*=1.1;if(T["Methodical"])tm*=1.1;
+td+=(T["Fearless"]?.08:0)+(T["Dependable"]?.06:0)+(T["Tormented"]?.04:0)+(T["Survivor"]?.02:0)+(T["Impatient"]?.03:0)+(T["Calm"]?.02:0)+(T["Relentless"]?.02:0);
+var fracFix=I["3-CBSTM"]||I["Hemostatic Zanustin"]||I["Splint"]||St["Painkiller"]||St["Lazarus Buff"]||St["3-CBSTM Combat Stim"]||p.n=="Lazarus"||p.n=="Blitzer"||p.n=="Apostle";
+var ax=AUX.filter(function(r){return sel.aux[r[0]]})[0];if(p.n=="Damned")ax=null;
+var sg=1,sm=1,sd=0;
+var kold=ax&&ax[0]=="Koldera PRT-STRS";
+STATUS.forEach(function(r){if(!St[r[0]])return;if((r[0]=="Fracture"||r[0]=="Cripple")&&fracFix)return;var a=+r[2],b=+r[3],c=+r[4];if(kold&&r[0].indexOf("Morale")==0){a=1-(1-a)*.67;b=1-(1-b)*.67;c=c*.67}sg*=a;sm*=b;sd+=c});
+var id=0,im=1,af=0;
+ITEMS.forEach(function(r){if(!I[r[0]])return;id+=+r[2]});
+if(ax){sg*=+ax[2];im*=+ax[3];id+=+ax[4];af=+ax[5]}
+var sq=0;["Teammate yells “SWAP TO MELEE”","Someone babysits him","Pre-Zealot pep talk"].forEach(function(k){if(Sq[k])sq+=SQUAD.filter(function(r){return r[0]==k})[0][2]*1});
+var D=cl((p.d-1)*.5+td+id+sd+PLAYERS[cur].d,-.3,.4);
+var bestM=0;MELEE.forEach(function(r){if(sel.melee[r[0]])bestM=Math.max(bestM,+r[2])});
+var fists=T["Honorable"]?2:1;
+var gunMod=p.g*tg*sg,gunEff=main?main.dps*gunMod*PLAYERS[cur].sk:0,flat=p.f+af;
+var meleeMod=p.m*tm*sm*im,meleeEff=(bestM||fists)*meleeMod*PLAYERS[cur].sk;
+var swap=.03+p.sw+sq+PLAYERS[cur].sw+(T["Calm"]?.03:0);
+if(Sq["Gun slot duct-taped"])swap=.9;
+if(!main)swap=1;
+swap=cl(swap,0,1);
+return{flat:flat,ax:ax,hasMelee:bestM>0,p:p,main:main,hasGun:!!main,tg:tg,sg:sg,gunMod:gunMod,gunEff:gunEff,meleeEff:meleeEff,D:D,swap:swap,I:I,St:St,pn:pr}}
+function stages(){
+var PL=PLAYERS[cur],N=PL.n,m=model(),I=m.I,St=m.St,D=m.D,s=[],reach=1,E=m.gunEff+m.flat+0.1*m.meleeEff;
+function add(nm,sv,say){say=say.replace(/Good/g,N);sv=cl(sv,.02,1);s.push({n:nm,sold:reach*(1-sv),sv:sv,say:say});reach*=sv}
+var pre=1;
+if(St["Arterial Bleeding"]&&!I["Esmarch Tourniquet"]&&!I["Aseptic Bandage"])pre*=.5;
+if(St["Systemic Infection (Stage 4)"]&&!I["Amoxicillin"])pre*=.75;
+if(St["Systemic Infection (Stage 3)"]&&!I["Amoxicillin"])pre*=.92;
+add("Nights & lampposts",pre*(1+Math.min(0,D)*.2),"Good smashes lampposts like a champ. Nights 1–9 are fine.");
+add("Sledge Queen + Orange Knife",.995+D*.3+PL.sq,"Sledge Queen dies. The Orange Knife is retrieved. Nobody asks Good to carry it.");
+add("Shadow: Gallery",.98+D*.3,"Melee works here. Good does fine.");
+add("Shadow: Castle top",m.hasGun?.97+D*.3:.55,m.hasGun?"Guns required. Good has one. Good is thrilled.":"Needs a gun. Good brought vibes.");
+add("Shadow: Mines",m.hasGun?.97+D*.3:.55,m.hasGun?"Another gun-only shadow, handled.":"Needs a gun. Again. Good wasn’t listening.");
+add("Laboratory",.5+D*.8+PL.lab+(m.hasGun?.02:-.1),"The lab is a coin flip, as foretold.");
+add("Zym + High Priest",.99+D*.2,"Good talks to Zym multiple times. He mashes through the dialogue.");
+var ex=(.97+D*.1)*PL.ex;
+if(!(I["I4S-DS"]||I["Tactical Armor"]||I["First Aid Kit"]||I["Esmarch Tourniquet"]))ex*=.9;
+add("Night 10 + extraction",ex,PL.exsay);
+for(var w=1;w<=5;w++){
+var need=2+.7*w,r=E/need;
+var sv=m.hasGun?.62+.38*Math.min(1,r/1.2)+D*.5:.06;
+add("Oblivion wave "+w,sv,m.hasGun?"Wave "+w+" and its boss. Good fires "+(m.main.n)+" at things.":"Wave "+w+": no gun, no dps, no hope.")}
+var gz=m.gunEff*.3,ez=m.swap*m.meleeEff+(1-m.swap)*gz+m.flat*.3;
+var ratio=ez/6,sz=.04+.86*Math.pow(Math.min(1,ratio),1.5)+D*.6;
+var hp=holdProb(),bs=cl(sz,0,1),zs,zsay;
+if(holder==cur){zs=cur=="dancika"?hp:.03;zsay=cur=="dancika"?"Dancika holds Zealot Void’s attention while the others shoot.":"Good can’t showdown. Zealot Void notices immediately."}
+else{zs=hp+(1-hp)*bs;zsay=holder=="dancika"?"Dancika holds the boss. Good shoots. For once, spamming works.":holder=="nobody"?"Nobody holds Zealot Void. Good spams his gun at it.":"The showdown holder can’t showdown. Zealot Void goes through the whole squad."}
+add("Zealot Void",zs,zsay);
+return{s:s,win:reach,m:m,ez:ez,N:N,hold:holdProb()}}
+function calc(){
+var r=stages(),m=r.m,sold=1-r.win;
+document.getElementById("pct").textContent=Math.round(sold*100)+"%";document.getElementById("lbl").textContent="chance "+PLAYERS[cur].u+" sells the run somewhere";
+var el=document.getElementById("stages");el.innerHTML="";
+var top=r.s[0],z=r.s[r.s.length-1],lab=r.s[5];
+r.s.forEach(function(x){if(x.sold>top.sold)top=x;
+var d=document.createElement("div");d.className="stage"+(x===top?" top":"");
+d.innerHTML="<span>"+x.n+"</span><div class='bar'><i style='width:"+Math.round(x.sold*100)+"%'></i></div><b>"+Math.round(x.sold*100)+"%</b>";el.appendChild(d)});
+var v;
+if(r.win>.5)v="Somehow Good wins this. Check for glitches.";
+else if(!m.hasGun)v="No gun: Good sells at "+top.n+". We don’t have the dps.";
+else{
+var zc=Math.round((1-z.sv)*100);
+v="Most likely: Good sells at "+top.n+" ("+Math.round(top.sold*100)+"%).";
+if(top.n!=="Zealot Void")v+=" If he survives that, Zealot Void gets him "+zc+"% of the time.";
+else v+=" Once he’s at Zealot Void, he sells "+zc+"% of the time.";}
+v=v.replace(/Good/g,r.N);document.getElementById("verdict").textContent=v;
+var g=[];
+if(m.main){
+g.push("<div><b>Main gun:</b> "+m.main.n+(m.main.n=="AK-74"?" (Good always reaches for it)":" (his best owned gun)")+"</div>");
+g.push("<div><b>Perk gun play:</b> "+m.pn[0]+" ×"+m.p.g+". "+m.pn[7]+"</div>");
+g.push("<div><b>Traits and status on guns:</b> ×"+(m.tg*m.sg).toFixed(2)+" → gun power "+m.gunEff.toFixed(1)+"</div>")}
+else g.push("<div><b>No gun owned.</b> Shadows in the castle and mines need guns, and the Nightmare waves need dps.</div>");
+g.push("<div><b>Showdown:</b> "+({dancika:"dancika009",smoonium:"smoonium",good:"good125478",nobody:"nobody"})[holder]+" holds Zealot Void"+(holder=="dancika"?" ("+Math.round(r.hold*100)+"% chance the hold lasts)":holder=="nobody"?"":" and can’t showdown, so we lose")+"</div>");
+g.push("<div><b>If the boss gets to him, chance he swaps to melee at Zealot Void:</b> "+Math.round(m.swap*100)+"% (melee power "+m.meleeEff.toFixed(1)+")</div>");
+g.push("<div style='color:var(--mut)'>"+(m.hasMelee?"Melee equipped, so swapping actually helps.":"No melee selected: swapping just means punching Zealot. Pick a melee weapon.")+(m.ax?" Auxiliary: "+m.ax[0]+".":"")+"</div>");
+g.push("<div><b>Toughness bonus from perk, traits, items and effects:</b> "+(m.D>=0?"+":"")+Math.round(m.D*100)+"%</div>");
+document.getElementById("gp").innerHTML=g.join("").replace(/Good/g,r.N)}
+function sim(){
+var sg=stages(),st=sg.s,stN=sg.N,log=document.getElementById("log"),i=0;
+log.innerHTML="";
+function line(t){var d=document.createElement("div");d.textContent=t.replace(/Good/g,stN);log.appendChild(d)}
+(function step(){
+if(i>=st.length){line("★ Oblivion cleared and Zealot Void is dead. Screenshot this.");return}
+var x=st[i];line("› "+x.n+": "+x.say);
+if(Math.random()>x.sv){
+line("✖ Good sold the run at "+x.n+".");
+if(x.n=="Zealot Void")line(sg.m.swap<.5&&sg.m.hasGun?"   Cause of death: spamming a gun instead of swapping to melee.":"   Cause of death: Zealot Void, honestly.");
+return}
+line("✔ passed "+x.n);i++;setTimeout(step,380)})()}
+document.getElementById("go").onclick=sim;
+renderPlayers();renderSD();renderTabs();calc();
+</script>
+</body>
+</html>
